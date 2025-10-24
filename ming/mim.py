@@ -1208,7 +1208,7 @@ class MatchDoc(Match):
         return self._doc.keys()
 
 
-class MatchList(Match):
+class MatchList():
     """A List that is part of a document matching a query.
 
     A ``MatchDoc`` might contain lists within itself,
