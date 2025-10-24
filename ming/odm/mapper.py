@@ -85,8 +85,11 @@ class Mapper(object):
 
     @_with_hooks('delete')
     def delete(self, obj, state, session, **kwargs):
+        """TODO: Implement this function"""
         doc = self.collection(state.document, skip_from_bson=True)
-        return session.impl.delete(doc)
+        ret = session.impl.delete(doc, validate=False)
+        state.status = state.deleted
+        return ret
 
     @_with_hooks('remove')
     def remove(self, session, *args, **kwargs):
