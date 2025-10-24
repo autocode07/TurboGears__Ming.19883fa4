@@ -96,10 +96,6 @@ class FieldProperty(ORMProperty):
             st.set(self.name, value)
             st.soil()
 
-    def __delete__(self, instance, cls=None):
-        st = state(instance)
-        st.delete(self.name)
-
 
 class FieldPropertyWithMissingNone(FieldProperty):
     """A class like FieldProperty with one exception.
